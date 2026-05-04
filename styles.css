@@ -112,6 +112,9 @@ input {
 }
 
 .nav-command {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: 999px;
   padding: 10px 15px;
@@ -119,6 +122,10 @@ input {
   background: var(--ink);
   font-size: 0.78rem;
   font-weight: 800;
+}
+
+.nav-command--link {
+  text-decoration: none;
 }
 
 .hero {
@@ -239,6 +246,7 @@ input {
 }
 
 .split-memo,
+.memo-feature,
 .archive-section,
 .profiles-section,
 .xray-section,
@@ -259,6 +267,103 @@ input {
     var(--chalk);
 }
 
+.memo-feature {
+  background:
+    radial-gradient(circle at 78% 18%, rgba(222, 27, 72, 0.13), transparent 26rem),
+    linear-gradient(180deg, #f5efe3, #fff8ef);
+}
+
+.memo-feature__frame {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.84fr) minmax(320px, 1.16fr);
+  gap: clamp(26px, 5vw, 70px);
+  align-items: stretch;
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.memo-feature__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 58px);
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 239, 0.94), rgba(238, 245, 245, 0.72)),
+    var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.memo-feature__copy h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.4vw, 6.2rem);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.memo-feature__copy p:not(.eyebrow) {
+  margin: 22px 0 0;
+  color: rgba(20, 20, 20, 0.7);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.62;
+}
+
+.memo-feature__deck {
+  color: var(--ink) !important;
+  font-size: clamp(1.2rem, 2vw, 1.55rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 700;
+}
+
+.memo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.memo-meta span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 8px 11px;
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  border-radius: 999px;
+  color: rgba(20, 20, 20, 0.62);
+  background: rgba(255, 248, 239, 0.68);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.memo-feature__actions {
+  justify-content: flex-start;
+}
+
+.memo-feature__image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.memo-feature__image picture,
+.memo-feature__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.memo-feature__image img {
+  object-fit: cover;
+}
+
 .section-copy h2,
 .section-heading h2,
 .xray-copy h2,
@@ -267,6 +372,149 @@ input {
   font-size: clamp(2.2rem, 5vw, 5.9rem);
   line-height: 0.94;
   font-weight: 900;
+}
+
+.article-page {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(222, 27, 72, 0.08), transparent 24rem),
+    linear-gradient(180deg, #eef5f5, #fff8ef 36%, #f3efe5);
+}
+
+.article-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.essay-hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.88fr) minmax(320px, 1.12fr);
+  gap: clamp(28px, 6vw, 78px);
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(112px, 14vw, 180px) max(20px, 5vw) clamp(72px, 10vw, 130px);
+}
+
+.essay-hero__copy {
+  max-width: 760px;
+}
+
+.essay-hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7.5vw, 8rem);
+  line-height: 0.88;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.essay-deck {
+  margin: 26px 0 0;
+  color: rgba(20, 20, 20, 0.72);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.48;
+}
+
+.essay-hero__image {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.essay-hero__image picture,
+.essay-hero__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.essay-hero__image img {
+  object-fit: cover;
+}
+
+.essay-brief,
+.source-cta {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.essay-brief {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(300px, 1fr);
+  gap: clamp(28px, 7vw, 86px);
+  padding: clamp(72px, 10vw, 140px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.essay-brief h2,
+.source-cta h2 {
+  margin: 0;
+  font-size: clamp(2.35rem, 5.6vw, 6.4rem);
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.essay-brief__body p,
+.source-cta p:not(.eyebrow) {
+  margin: 0 0 22px;
+  color: rgba(20, 20, 20, 0.7);
+  font-size: clamp(1.04rem, 1.5vw, 1.24rem);
+  line-height: 1.68;
+}
+
+.alignment-stack {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 140px) 0;
+}
+
+.stack-node {
+  min-height: 230px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 248, 239, 0.76);
+  box-shadow: 0 18px 60px rgba(20, 20, 20, 0.08);
+}
+
+.stack-node span {
+  display: block;
+  font-size: clamp(1.4rem, 2.1vw, 2.4rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.stack-node p {
+  margin: 18px 0 0;
+  color: rgba(20, 20, 20, 0.66);
+  line-height: 1.55;
+}
+
+.stack-node--red {
+  color: #fff8ef;
+  background: var(--red);
+}
+
+.stack-node--red p {
+  color: rgba(255, 248, 239, 0.82);
+}
+
+.source-cta {
+  padding: 0 0 clamp(84px, 12vw, 170px);
+}
+
+.source-cta > p:not(.eyebrow) {
+  max-width: 720px;
+  margin-top: 24px;
 }
 
 .section-copy p:not(.eyebrow),
@@ -817,6 +1065,9 @@ input {
   }
 
   .legacy-panel,
+  .memo-feature__frame,
+  .essay-hero,
+  .essay-brief,
   .xray-section,
   .network-section,
   .stack-card {
@@ -851,6 +1102,14 @@ input {
 
   .dispatch-card {
     margin: 0;
+  }
+
+  .alignment-stack {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stack-node--red {
+    grid-column: 1 / -1;
   }
 }
 
@@ -905,10 +1164,22 @@ input {
 
   .section-copy h2,
   .section-heading h2,
+  .memo-feature__copy h2,
+  .essay-hero h1,
+  .essay-brief h2,
+  .source-cta h2,
   .xray-copy h2,
   .network-copy h2,
   .dispatch-card h2 {
     font-size: clamp(2rem, 14vw, 3.25rem);
+  }
+
+  .alignment-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-node {
+    min-height: auto;
   }
 }
 

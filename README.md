@@ -2,6 +2,8 @@
 
 Static frontend for Exit Memos, built from the eight generated editorial section images.
 
+The first essay surface is `memo-01-the-lesson.html`, an editorial landing page for [Exit Memos 01: The Lesson](https://substack.com/home/post/p-179783398). It summarizes and routes to the source instead of mirroring the full Substack body.
+
 ## Local Run
 
 ```powershell

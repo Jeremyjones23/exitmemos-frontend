@@ -42,9 +42,10 @@ def assert_file(path):
 
 def main():
     html_path = ROOT / "index.html"
+    essay_path = ROOT / "memo-01-the-lesson.html"
     css_path = ROOT / "styles.css"
     js_path = ROOT / "script.js"
-    for path in [html_path, css_path, js_path]:
+    for path in [html_path, essay_path, css_path, js_path]:
         assert_file(path)
 
     html = html_path.read_text(encoding="utf-8")
@@ -57,6 +58,7 @@ def main():
     expected_sections = {
         "hero",
         "legacy",
+        "memo-01",
         "archive",
         "profiles",
         "xray",
@@ -66,8 +68,8 @@ def main():
     }
     if set(parser.sections) != expected_sections:
       fail(f"Expected sections {sorted(expected_sections)}, found {sorted(parser.sections)}")
-    if len(parser.sections) != 8:
-        fail(f"Expected exactly 8 sections, found {len(parser.sections)}")
+    if len(parser.sections) != 9:
+        fail(f"Expected exactly 9 sections, found {len(parser.sections)}")
 
     local_assets = [asset for asset in parser.assets if asset.startswith("./assets/")]
     if len(local_assets) < 8:
@@ -103,6 +105,18 @@ def main():
         fail("Horizontal overflow guard missing")
     if "grid-auto-flow: dense" not in css:
         fail("Dense bento grid rule missing")
+
+    essay_html = essay_path.read_text(encoding="utf-8")
+    for required in [
+        "Exit Memos 01: The Lesson",
+        "Media is the missing element",
+        "https://substack.com/home/post/p-179783398",
+        "Matthew J. Peterson",
+    ]:
+        if required not in essay_html:
+            fail(f"Essay page missing required text: {required}")
+    if "Before setting out on my own like this penguin" in essay_html:
+        fail("Essay page appears to mirror the full Substack body")
 
     print("OK: static validation passed")
 

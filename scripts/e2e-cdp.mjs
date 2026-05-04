@@ -105,7 +105,7 @@ async function checkViewport(cdp, viewport, index) {
   await delay(250);
 
   const sectionCount = await evaluate(cdp, "document.querySelectorAll('[data-section]').length");
-  if (sectionCount !== 8) throw new Error(`${viewport.name}: expected 8 sections, got ${sectionCount}`);
+  if (sectionCount !== 9) throw new Error(`${viewport.name}: expected 9 sections, got ${sectionCount}`);
 
   const imageStatus = await evaluate(cdp, "[...document.images].map(img => ({src: img.currentSrc || img.src, complete: img.complete, width: img.naturalWidth}))");
   const broken = imageStatus.filter((img) => !img.complete || img.width < 10);
@@ -169,6 +169,21 @@ async function checkViewport(cdp, viewport, index) {
   await delay(350);
   const atBottom = await evaluate(cdp, "window.scrollY > window.innerHeight");
   if (!atBottom) throw new Error(`${viewport.name}: scroll test did not move down the page`);
+
+  await cdp.send("Page.navigate", {
+    url: `http://127.0.0.1:${port}/memo-01-the-lesson.html?viewport=${viewport.name}&run=${Date.now()}`,
+  });
+  await delay(700);
+  const essayTitle = await evaluate(cdp, "document.querySelector('.essay-hero h1')?.textContent.trim()");
+  if (essayTitle !== "Exit Memos 01: The Lesson") throw new Error(`${viewport.name}: essay page title missing`);
+  const essayOverflow = await evaluate(cdp, "document.documentElement.scrollWidth - window.innerWidth");
+  if (essayOverflow > 2) throw new Error(`${viewport.name}: essay page horizontal overflow detected: ${essayOverflow}px`);
+  const sourceHref = await evaluate(cdp, "document.querySelector('.source-cta a[href^=\"https://substack.com/home/post/p-179783398\"]')?.href || ''");
+  if (!sourceHref) throw new Error(`${viewport.name}: source CTA missing`);
+  if (index === 0 || viewport.name === "mobile-390" || viewport.name === "mobile-320") {
+    const essayScreenshot = await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+    await writeFile(join(artifacts, `e2e-${viewport.name}-memo.png`), Buffer.from(essayScreenshot.data, "base64"));
+  }
 }
 
 async function main() {
