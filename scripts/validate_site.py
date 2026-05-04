@@ -90,6 +90,19 @@ def main():
         if re.search(re.escape(term), site_surface, re.IGNORECASE):
             fail(f"Forbidden site term found: {term}")
 
+    public_html = "\n".join([html, essay_path.read_text(encoding="utf-8")])
+    llm_copy_patterns = [
+        r"\bis not\b",
+        r"\bisn't\b",
+        r"\bshould not\b",
+        r"\bdoes not\b",
+        r"\bnot only\b",
+        r"\binstead of\b",
+    ]
+    for pattern in llm_copy_patterns:
+        if re.search(pattern, public_html, re.IGNORECASE):
+            fail(f"LLM contrast copy pattern found in public HTML: {pattern}")
+
     required_js_terms = [
         "data-cursor-pin",
         "placed-pin",
