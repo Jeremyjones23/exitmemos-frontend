@@ -25,13 +25,14 @@
   function setupPinCursor() {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const roomyViewport = window.matchMedia("(min-width: 761px)").matches;
     const cursor = document.querySelector("[data-cursor-pin]");
     const board = document.querySelector("[data-pin-board]");
     const svg = document.querySelector("[data-thread-layer]");
     const path = document.querySelector("[data-thread-path]");
     const clearButton = document.querySelector("[data-clear-pins]");
 
-    if (!cursor || !board || !svg || !path || !finePointer || reducedMotion) return;
+    if (!cursor || !board || !svg || !path || !finePointer || !roomyViewport || reducedMotion) return;
 
     document.documentElement.classList.add("pin-cursor-enabled");
 
@@ -76,7 +77,7 @@
 
     window.addEventListener("pointermove", (event) => {
       cursor.classList.add("is-visible");
-      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -98%)`;
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -92%) rotate(-18deg)`;
     });
 
     document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));

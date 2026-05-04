@@ -21,4 +21,4 @@ $node = 'C:\Users\jerem\.cache\codex-runtimes\codex-primary-runtime\dependencies
 & $node scripts\e2e-cdp.mjs
 ```
 
-The browser test starts a local server, opens the page in headless Chrome, verifies core DOM/UI requirements, simulates pin placement, checks horizontal overflow, and writes a screenshot to `artifacts/e2e-home.png`.
+The browser test starts a local server, opens the page in headless Chrome, verifies core DOM/UI requirements, simulates desktop pin placement, checks horizontal overflow, and runs a viewport matrix across desktop, laptop, tablet, and mobile sizes from `1920x1080` down to `320x568`. Screenshots are written to `artifacts/e2e-*.png`.
